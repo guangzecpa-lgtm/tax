@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>各類所得申報資料｜廣澤會計師事務所</title>
+<style>
+:root{
+  --navy:#1F3A5F; --navy-2:#2C4E78; --ink:#26313D; --muted:#6B7785; --line:#E3DED4;
+  --cream:#F7F4EE; --card:#FFFFFF; --sage:#7A9A82; --sage-bg:#EEF3EF; --orange:#E07B39;
+  --warn:#B4532A; --warn-bg:#FBEFE7; --ok:#3F7A55;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+header .firm{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700;letter-spacing:.08em;font-size:14px}
+header .firm i{width:10px;height:10px;border-radius:3px;background:var(--orange);display:inline-block}
+header h1{font-size:24px;color:var(--navy);margin:6px 0 4px;letter-spacing:.02em}
+header .co{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;margin-top:6px}
+header .due{color:var(--muted);font-size:14px;margin-top:8px}
+header .due b{color:var(--warn)}
+.steps{display:flex;gap:6px;margin:22px 0 14px}
+.steps div{flex:1;text-align:center;font-size:13px;color:var(--muted);padding-top:8px;border-top:4px solid var(--line)}
+.steps div.on{color:var(--navy);font-weight:700;border-color:var(--navy)}
+.steps div.done{color:var(--sage);border-color:var(--sage)}
+.card{background:var(--card);border-radius:var(--r);padding:22px 20px;margin:14px 0;box-shadow:0 1px 2px rgba(31,58,95,.05)}
+.card h2{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.card h3{font-size:16px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--sage)}
+.opt.sel{border-color:var(--navy);background:#F3F6FA}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px;position:relative}
+.opt.sel .dot{border-color:var(--navy)}
+.opt.sel .dot:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--navy)}
+.opt b{display:block}
+.opt small{color:var(--muted);font-size:13.5px}
+label.f{display:block;margin:12px 0 0}
+label.f span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+label.f em{font-style:normal;font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=number],input[type=tel],select,textarea{
+  width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(44,78,120,.12)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+@media(max-width:520px){.grid2,.grid3{grid-template-columns:1fr}}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px 6px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button.sel{background:var(--navy);color:#fff;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.small{padding:7px 14px;font-size:14px;font-weight:600}
+.btn.link{background:none;color:var(--navy-2);padding:4px 0;font-weight:600}
+.btn.danger{background:none;color:var(--warn);padding:4px 0;font-weight:600}
+.emp{border:1.5px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.emp-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#FAF8F4;cursor:pointer;gap:10px}
+.emp-h b{font-size:16px}
+.emp-h small{color:var(--muted)}
+.emp-b{padding:4px 16px 16px}
+.emp.closed .emp-b{display:none}
+.extra{display:grid;grid-template-columns:92px 1fr 120px 30px;gap:8px;align-items:center;margin-top:8px}
+.extra .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+@media(max-width:520px){.extra{grid-template-columns:80px 1fr;}.extra .amt{grid-column:1}.extra .x{justify-self:end}}
+.over{grid-column:1/-1;font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tip{background:var(--sage-bg);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
+.warnbox{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+.total{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.total b{color:var(--navy);font-size:16px}
+.drop{display:block;box-sizing:border-box;width:100%;border:1.5px dashed var(--sage);border-radius:12px;padding:16px;text-align:center;background:#FBFCFA;margin-top:10px;cursor:pointer;position:relative;overflow:hidden}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop b{display:block;color:var(--navy)}
+.drop small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.files{list-style:none;padding:0;margin:8px 0 0}
+.files li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:6px 10px;background:var(--cream);border-radius:8px;margin-top:6px}
+.files li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li.up{color:var(--muted)}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-of-type{border-top:0;padding-top:4px}
+.item .q{font-weight:600;margin-bottom:8px}
+.item .seg{max-width:420px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,244,238,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.bar .in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.saved{font-size:12.5px;color:var(--muted)}
+table.sum{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.sum th,table.sum td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.sum td.n{text-align:right;font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy)}
+.done-ico{width:64px;height:64px;border-radius:50%;background:var(--sage-bg);color:var(--ok);display:grid;place-items:center;font-size:34px;margin:6px auto 12px}
+.center{text-align:center}
+.banner{background:#F3F6FA;border-left:4px solid var(--navy);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:14px}
+.err{color:var(--warn);font-size:13px;margin-top:4px}
+.hide{display:none!important}
+.mono{font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:.95}
+</style>
+</head>
+<body>
+<script type="application/json" id="boot"><?!= bootJson ?></script>
+<div class="wrap" id="app"></div>
+<div class="bar hide" id="bar"><div class="in">
+  <button class="btn ghost small" id="backBtn">上一步</button>
+  <span class="saved" id="saved"></span>
+  <button class="btn" id="nextBtn">下一步</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+// 在 Apps Script 裡：伺服器直接帶入 boot；在 GitHub Pages：boot 是空的，之後用 apiBoot 取得
+let B = null;
+try { B = JSON.parse(document.getElementById('boot').textContent); } catch (e) { B = null; }
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = Number(String(v == null ? '' : v).replace(/[,，\s元]/g, '')); return isFinite(n) ? Math.round(n) : 0; };
+const fmt = n => (n || 0).toLocaleString('zh-TW');
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const YEAR = (B && B.year) || 115;
+const AD = YEAR + 1911;
+
+/* ---------- 伺服器呼叫 ----------
+ * Apps Script 內：google.script.run
+ * GitHub Pages 上：fetch 到 Apps Script 的 doPost（不帶 cookie）
+ * 本機開檔：示範模式 */
+const API_URL = 'https://script.google.com/macros/s/AKfycbw8EQouI8b5Z8RjDJ6Y4PRQuPlNnIY2TasJ5nqXZSEDGSPN7IGrtpXd8mdsj1x76FBSSA/exec';
+const GAS = !!(window.google && google.script && google.script.run);
+const REMOTE = !GAS && /^https?:$/.test(location.protocol);
+const DEMO = !GAS && !REMOTE;
+const demoStore = {};
+function api(fn) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  if (REMOTE) return fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn, args }), credentials: 'omit', redirect: 'follow' })
+    .then(r => r.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || '伺服器沒有回應'); return j.data; });
+  if (DEMO) return new Promise(res => setTimeout(() => {
+    if (fn === 'apiLoad') res({ state: demoStore.s || '', submittedAt: demoStore.at || '' });
+    else if (fn === 'apiSaveDraft') { demoStore.s = args[1]; res(true); }
+    else if (fn === 'apiUpload') res({ id: uid(), name: args[3], cat: args[1], label: args[2] });
+    else if (fn === 'apiSubmit') { demoStore.at = new Date().toLocaleString('zh-TW'); res({ ok: true, at: demoStore.at }); }
+    else res(true);
+  }, fn === 'apiUpload' ? 700 : 250));
+  return new Promise((res, rej) => {
+    google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e && e.message ? e : new Error(String(e))))[fn].apply(null, args);
+  });
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- 資料 ---------- */
+const OTHER_ITEMS = [
+  { key: 'contractor', title: '有外包人員（沒有加保在公司、領勞務報酬）', hint: '紙本勞報單請隨 11-12 月營業稅單據一起寄回；也可以先在這裡拍照上傳。', up: '勞報單' },
+  { key: 'rent', title: '有承租辦公室、倉庫、廠房或土地', hint: '請上傳租約；租約有公證的話，公證收據也一起上傳。', up: '租約' },
+  { key: 'professional', title: '有使用律師、商標、地政士等專業服務', hint: '請上傳對方開給公司的收據。', up: '執行業務收據' },
+  { key: 'pension', title: '有員工「自提勞退」', hint: '請上傳自提勞退名冊和繳納證明；還沒給過我們的勞健保繳費證明也可以一起上傳。', up: '自提勞退' },
+  { key: 'donation', title: '有捐贈物資或金錢', hint: '請上傳捐贈收據。', up: '捐贈收據' },
+  { key: 'subsidy', title: '有和政府單位合作，提供其他組織補助款', hint: '請上傳相關合約。', up: '補助合約' },
+];
+const EX_TYPES = [
+  ['yearEnd', '年終獎金'], ['bonusIrregular', '非經常性獎金（三節、績效、分紅）'], ['bonusRegular', '經常性獎金（全勤、每月固定獎金）'],
+  ['overtime', '加班費'], ['leaveCash', '特休未休代金'], ['severance', '資遣費'],
+  ['otherAdd', '其他加項（津貼、補助）'], ['otherDeduct', '其他減項（請假扣款等）'],
+  ['raise', '調薪：從這個月起本薪改為'], ['partial', '這個月本薪不是整月（到職、離職、請假）'],
+];
+const EX_LABEL = {}; EX_TYPES.forEach(t => EX_LABEL[t[0]] = t[1]);
+const MEAL_CAP = 3000;
+
+let S = { step: 1, salaryMode: '', payDay: '5', payRule: 'current', employees: [], others: {}, files: [], note: '', confirm: false };
+let submittedAt = '';
+let errors = {};
+
+function newEmp() { return { id: uid(), open: true, name: '', idno: '', nat: '本國', nhi: '是', dep: '0', start: '0', end: 'on', base: '', meal: '', pension: '', extras: [] }; }
+
+/* ---------- 計算：每位員工展開 12 個月 ---------- */
+function monthLabel(s) { return s === 0 ? (YEAR - 1) + '/12' : YEAR + '/' + pad(s); }
+function payDate(p) {
+  const last = new Date(AD, p, 0).getDate();
+  const d = S.payDay === 'end' ? last : Math.min(num(S.payDay) || 1, last);
+  return YEAR + '/' + pad(p) + '/' + pad(d);
+}
+function expandEmp(e) {
+  const prev = S.payRule === 'previous';
+  const st = num(e.start), en = e.end === 'on' ? 99 : num(e.end);
+  let base = num(e.base);
+  const mealIn = num(e.meal), meal = Math.min(mealIn, MEAL_CAP), mealOver = Math.max(0, mealIn - MEAL_CAP), pen = num(e.pension);
+  const rows = []; let total = 0;
+  for (let p = 1; p <= 12; p++) {
+    const s = prev ? p - 1 : p;
+    const employed = s >= st && s <= en && (prev ? s >= 0 : s >= 1);
+    const ex = e.extras.filter(x => num(x.m) === p);
+    ex.filter(x => x.t === 'raise' && x.amt !== '').forEach(x => { base = num(x.amt); });
+    const partial = ex.find(x => x.t === 'partial' && x.amt !== '');
+    const sum = t => ex.filter(x => x.t === t).reduce((a, x) => a + num(x.amt), 0);
+    const b = partial ? num(partial.amt) : (employed ? base : 0);
+    const ot = sum('overtime'), over = ex.some(x => x.t === 'overtime' && x.over);
+    const r = {
+      b, meal: employed ? meal : 0, ot, leave: sum('leaveCash'), sev: sum('severance'),
+      oadd: sum('otherAdd') + (employed ? mealOver : 0), ye: sum('yearEnd'), bi: sum('bonusIrregular'),
+      br: sum('bonusRegular'), oded: sum('otherDeduct'), pen: employed ? pen : 0,
+    };
+    if (!employed && !(r.b || r.ot || r.leave || r.sev || r.oadd || r.ye || r.bi || r.br || r.oded)) continue;
+    const taxable = r.b + r.leave + r.oadd + r.ye + r.bi + r.br + (over ? r.ot : 0) - r.oded - r.pen;
+    total += taxable;
+    const note = [];
+    if (employed && s === st && st > 0) note.push('到職');
+    if (employed && s === en) note.push('離職');
+    rows.push([payDate(p), monthLabel(s), e.name, e.nat, e.idno.toUpperCase(), num(e.dep), e.nhi, '',
+      r.b, note.join('、'), r.meal, r.ot, r.ot ? (over ? '否' : '是') : '', r.leave, r.sev, r.oadd,
+      r.ye, r.bi, r.br, r.oded, r.pen, taxable]);
+  }
+  return { rows, total };
+}
+
+/* ---------- 身分證檢查（只提醒，不擋） ---------- */
+function idOk(id, nat) {
+  id = String(id || '').trim().toUpperCase();
+  if (!/^[A-Z][0-9A-D][0-9]{8}$/.test(id)) return false;
+  const L = 'ABCDEFGHJKLMNPQRSTUVXYWZIO';
+  const n = L.indexOf(id[0]) + 10;
+  let d2 = id[1];
+  if (/[A-D]/.test(d2)) d2 = String((L.indexOf(d2) + 10) % 10); // 舊式居留證
+  let sum = Math.floor(n / 10) + (n % 10) * 9 + Number(d2) * 8;
+  for (let i = 2; i < 9; i++) sum += Number(id[i]) * (9 - i);
+  sum += Number(id[9]);
+  if (nat === '本國' && !/[12]/.test(id[1])) return false;
+  return sum % 10 === 0;
+}
+
+/* ---------- 畫面 ---------- */
+function stepsHtml() {
+  const names = ['薪資資料', '其他項目', '確認送出'];
+  return '<div class="steps">' + names.map((n, i) => {
+    const k = i + 1, c = S.step === k ? 'on' : (S.step > k ? 'done' : '');
+    return `<div class="${c}">${k}. ${n}</div>`;
+  }).join('') + '</div>';
+}
+function headerHtml() {
+  return `<header>
+    <div class="firm"><i></i>${esc(B.firm || '廣澤會計師事務所')}</div>
+    <h1>${YEAR}年度 各類所得申報資料</h1>
+    <div class="co">${esc(B.name || '')}</div>
+    <div class="due">請於 <b>${esc(B.deadline || '')}</b> 前送出。送出後到 ${esc(B.revise || '')} 前都可以修改。</div>
+    ${submittedAt && S.step < 4 ? `<div class="banner">您已在 ${esc(submittedAt)} 送出過。修改後再按一次「送出」，會更新成最新版本。</div>` : ''}
+  </header>`;
+}
+function opt(key, val, title, desc, cur) {
+  return `<button type="button" class="opt ${cur === val ? 'sel' : ''}" data-set="${key}" data-val="${val}">
+    <span class="dot"></span><span><b>${title}</b><small>${desc}</small></span></button>`;
+}
+function seg(key, opts, cur, emp) {
+  return `<div class="seg">` + opts.map(o => `<button type="button" class="${cur === o[0] ? 'sel' : ''}" data-set="${key}" data-val="${esc(o[0])}" ${emp ? `data-e="${emp}"` : ''}>${o[1]}</button>`).join('') + `</div>`;
+}
+function filesHtml(cat) {
+  const list = S.files.filter(f => f.cat === cat);
+  return `<ul class="files">` + list.map(f => `<li class="${f.uploading ? 'up' : ''}"><span>📎 ${esc(f.name)}</span>` +
+    (f.uploading ? '<small>上傳中…</small>' : `<button class="btn danger small" data-rmfile="${esc(f.id)}">移除</button>`) + `</li>`).join('') + `</ul>`;
+}
+function dropHtml(cat, label, text) {
+  return `<label class="drop"><input type="file" multiple data-cat="${esc(cat)}" data-label="${esc(label)}"
+      accept="image/*,.pdf,.xls,.xlsx,.csv,.doc,.docx,.ods,.numbers">
+    <b>＋ ${text || '選擇檔案或拍照'}</b><small>Excel、PDF、照片都可以，每個檔案 ${B.maxMb || 10}MB 以內</small></label>` + filesHtml(cat);
+}
+function monthOpts(cur, withBefore, withOn) {
+  let h = '';
+  if (withBefore) h += `<option value="0" ${cur === '0' ? 'selected' : ''}>${YEAR}年以前就在職</option>`;
+  for (let m = 1; m <= 12; m++) h += `<option value="${m}" ${String(cur) === String(m) ? 'selected' : ''}>${YEAR}年${m}月</option>`;
+  if (withOn) h += `<option value="on" ${cur === 'on' ? 'selected' : ''}>目前仍在職</option>`;
+  return h;
+}
+
+function isOwnerOnly() { return S.salaryMode === 'none' && S.ownerSalary === 'yes'; }
+function fillsSalary() { return S.salaryMode === 'online' || isOwnerOnly(); }
+
+function step1() {
+  let h = `<div class="card"><h2>${YEAR}年度，公司有發放薪資嗎？</h2>
+    <p class="sub">選一個最符合的情況就好。</p><div class="opts">` +
+    opt('salaryMode', 'none', '沒有，本年度沒有發薪給員工', '例如只有負責人一人。負責人自己要申報薪資的話，選這個後可在下方填寫。', S.salaryMode) +
+    opt('salaryMode', 'upload', '有，我已經有薪資資料', '薪資表、薪資軟體報表、轉帳明細都可以，直接上傳或拍照。', S.salaryMode) +
+    opt('salaryMode', 'online', '有，我直接在這裡填', '每位員工只要填一次，系統會自動展開成 12 個月。', S.salaryMode) +
+    `</div></div>`;
+
+  if (S.salaryMode === 'none') {
+    h += `<div class="card"><h2>負責人自己要申報薪資嗎？</h2>
+      <p class="sub">沒有員工，但負責人本人有領薪水、要申報薪資的話，請選「要申報」。</p>
+      <div class="item" style="padding:0;border:0">${seg('ownerSalary', [['no', '不用'], ['yes', '要申報']], S.ownerSalary || 'no')}</div>
+      ${S.ownerSalary === 'yes' ? '' : `<p class="sub" style="margin:12px 0 0">好的，薪資部分不用再填了。按「下一步」確認其他項目（租約、外包人員等）就完成了。</p>`}
+    </div>`;
+  }
+  if (S.salaryMode === 'upload') {
+    h += `<div class="card"><h2>上傳全年薪資資料</h2>
+      <p class="sub">請包含每位員工的姓名、身分證字號和每月薪資。只有 1-10 月也沒關係，11-12 月可以晚點再補。</p>
+      ${dropHtml('salary', '薪資資料', '上傳薪資資料')}
+      ${errors.salaryFiles ? `<div class="err">${errors.salaryFiles}</div>` : ''}
+      <label class="f"><span>外籍員工的護照、居留證 <em>（沒有外籍員工可略過）</em></span></label>
+      ${dropHtml('foreign', '外籍員工證件', '上傳護照、居留證')}
+    </div>`;
+  }
+  if (fillsSalary()) {
+    const owner = isOwnerOnly();
+    h += `<div class="card"><h2>公司的發薪方式</h2>
+      <p class="sub">申報是看「實際發薪的月份」，所以要先知道每個月何時發薪。</p>
+      <div class="grid2">
+        <label class="f"><span>每個月幾號發薪？</span>
+          <select data-k="payDay">${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${S.payDay === String(i + 1) ? 'selected' : ''}>${i + 1} 日</option>`).join('')}
+          <option value="end" ${S.payDay === 'end' ? 'selected' : ''}>月底</option></select></label>
+        <label class="f"><span>發的是哪個月的薪水？</span>${seg('payRule', [['current', '當月'], ['previous', '上個月']], S.payRule)}</label>
+      </div>
+      ${S.payRule === 'previous' ? `<div class="tip">例如 ${YEAR + 1}年1月 才發的 ${YEAR}年12月 薪水，會算在 ${YEAR + 1} 年度，系統會自動處理。</div>` : ''}
+    </div>
+    <div class="card"><h2>${owner ? '負責人薪資資料' : '員工資料'}</h2>
+      <p class="sub">${owner ? '請填負責人本人的資料。年終、獎金、調薪' : '每位員工填一次。年終、獎金、加班費、調薪'}這些「某個月才有」的，再加在「特殊月份」就好。</p>
+      ${S.employees.map(empHtml).join('')}
+      ${errors.noEmp ? `<div class="err">${errors.noEmp}</div>` : ''}
+      ${owner && S.employees.length ? '' : `<button class="btn ghost small" data-act="addEmp" style="margin-top:6px">＋ 新增${owner ? '負責人' : '員工'}</button>`}
+    </div>`;
+  }
+  return h;
+}
+
+function empHtml(e, idx) {
+  const er = errors[e.id] || {};
+  const tot = expandEmp(e).total;
+  const badId = e.idno && !idOk(e.idno, e.nat);
+  return `<div class="emp ${e.open ? '' : 'closed'}" data-emp="${e.id}">
+    <div class="emp-h" data-act="toggle" data-e="${e.id}">
+      <span><b>${esc(e.name || '員工 ' + (idx + 1))}</b> <small>${e.base ? '本薪 ' + fmt(num(e.base)) : '尚未填寫'}</small></span>
+      <small>${e.open ? '收合 ▲' : '展開 ▼'}</small></div>
+    <div class="emp-b">
+      <div class="grid2">
+        <label class="f"><span>姓名</span><input type="text" data-k="name" data-e="${e.id}" value="${esc(e.name)}" autocomplete="off">
+          ${er.name ? `<div class="err">${er.name}</div>` : ''}</label>
+        <label class="f"><span>${e.nat === '本國' ? '身分證字號' : '居留證號'}</span><input type="text" data-k="idno" data-e="${e.id}" value="${esc(e.idno)}" autocomplete="off" style="text-transform:uppercase">
+          ${er.idno ? `<div class="err">${er.idno}</div>` : (badId ? `<div class="err">號碼格式好像不太對，請再確認一下。</div>` : '')}</label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>國籍</span>${seg('nat', [['本國', '本國'], ['外籍', '外籍']], e.nat, e.id)}</label>
+        <label class="f"><span>有在本公司加保健保嗎？</span>${seg('nhi', [['是', '有'], ['否', '沒有']], e.nhi, e.id)}</label>
+      </div>
+      ${e.nat === '外籍' ? `<label class="f"><span>護照、居留證</span></label>${dropHtml('foreign:' + e.id, '外籍證件-' + (e.name || '員工'), '上傳護照、居留證')}` : ''}
+      <div class="grid2">
+        <label class="f"><span>到職</span><select data-k="start" data-e="${e.id}">${monthOpts(e.start, true, false)}</select></label>
+        <label class="f"><span>離職</span><select data-k="end" data-e="${e.id}">${monthOpts(e.end, false, true)}</select></label>
+      </div>
+      <div class="grid3">
+        <label class="f"><span>每月本薪</span><input type="text" inputmode="numeric" data-k="base" data-e="${e.id}" value="${esc(e.base)}" placeholder="例如 32000">
+          ${er.base ? `<div class="err">${er.base}</div>` : ''}</label>
+        <label class="f"><span>每月伙食津貼 <em>沒有就空白</em></span><input type="text" inputmode="numeric" data-k="meal" data-e="${e.id}" value="${esc(e.meal)}" placeholder="例如 2400"></label>
+        <label class="f"><span>每月自提勞退 <em>沒有就空白</em></span><input type="text" inputmode="numeric" data-k="pension" data-e="${e.id}" value="${esc(e.pension)}"></label>
+      </div>
+      <label class="f"><span>扶養人數 <em>員工有填「免稅額申報表」才需要，不確定留 0</em></span>
+        <select data-k="dep" data-e="${e.id}" style="max-width:160px">${Array.from({ length: 12 }, (_, i) => `<option value="${i}" ${String(e.dep) === String(i) ? 'selected' : ''}>${i} 人</option>`).join('')}</select></label>
+
+      <label class="f"><span>特殊月份 <em>月份請選「實際發放」的那個月</em></span></label>
+      ${e.extras.map((x, i) => `<div class="extra">
+          <select data-k="m" data-e="${e.id}" data-x="${i}">${Array.from({ length: 12 }, (_, m) => `<option value="${m + 1}" ${String(x.m) === String(m + 1) ? 'selected' : ''}>${m + 1}月</option>`).join('')}</select>
+          <select data-k="t" data-e="${e.id}" data-x="${i}">${EX_TYPES.map(t => `<option value="${t[0]}" ${x.t === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select>
+          <input class="amt" type="text" inputmode="numeric" data-k="amt" data-e="${e.id}" data-x="${i}" value="${esc(x.amt)}" placeholder="金額">
+          <button class="x" data-act="rmEx" data-e="${e.id}" data-x="${i}" aria-label="刪除">×</button>
+          ${x.t === 'overtime' ? `<label class="over"><input type="checkbox" data-k="over" data-e="${e.id}" data-x="${i}" ${x.over ? 'checked' : ''}> 這個月加班超過 46 小時</label>` : ''}
+        </div>`).join('')}
+      <button class="btn link" data-act="addEx" data-e="${e.id}">＋ 新增特殊月份</button>
+      <div class="total"><span>全年薪資（試算）</span><b class="mono" data-total="${e.id}">${fmt(tot)}</b></div>
+      <div style="text-align:right;margin-top:6px"><button class="btn danger small" data-act="rmEmp" data-e="${e.id}">刪除這位員工</button></div>
+    </div></div>`;
+}
+
+function step2() {
+  return `<div class="card"><h2>其他項目</h2>
+    <p class="sub">${YEAR}年度公司有沒有下面這些情況？每一題點「有」或「沒有」。</p>
+    ${OTHER_ITEMS.map(o => {
+      const v = S.others[o.key] || '';
+      return `<div class="item"><div class="q">${o.title}</div>
+        ${seg('other:' + o.key, [['no', '沒有'], ['yes', '有'], ['given', '有，之前給過了']], v)}
+        ${errors['o_' + o.key] ? `<div class="err">${errors['o_' + o.key]}</div>` : ''}
+        ${v === 'yes' ? `<div class="tip">${o.hint}</div>${dropHtml('other:' + o.key, o.up, '上傳' + o.up)}` : ''}
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="card"><h2>還有什麼要告訴我們嗎？ <span class="sub">（選填）</span></h2>
+    <textarea rows="3" data-k="note" placeholder="例如：11-12 月薪資之後再補、某位員工年中改為兼職…">${esc(S.note)}</textarea>
+    <label class="f"><span>其他補充文件 <em>（選填）</em></span></label>
+    ${dropHtml('misc', '其他文件', '上傳其他文件')}
+  </div>`;
+}
+
+function step3() {
+  const modeTxt = isOwnerOnly() ? '沒有發薪給員工，負責人申報薪資'
+    : { none: '本年度沒有發放薪資', upload: '上傳現有薪資資料', online: '線上填寫' }[S.salaryMode];
+  let h = `<div class="card"><h2>請確認以下內容</h2>
+    <table class="sum"><tr><th>薪資情況</th><td>${modeTxt}</td></tr>`;
+  if (S.salaryMode === 'upload') h += `<tr><th>薪資檔案</th><td>${S.files.filter(f => f.cat === 'salary').length} 個</td></tr>`;
+  if (fillsSalary()) h += `<tr><th>發薪方式</th><td>每月 ${S.payDay === 'end' ? '月底' : S.payDay + ' 日'}，發${S.payRule === 'previous' ? '上個月' : '當月'}薪水</td></tr>`;
+  h += `</table>`;
+  if (fillsSalary()) {
+    let all = 0;
+    h += `<table class="sum"><tr><th>${isOwnerOnly() ? '負責人' : '員工'}</th><th>到職／離職</th><td class="n"><b>全年薪資（試算）</b></td></tr>` +
+      S.employees.map(e => {
+        const t = expandEmp(e).total; all += t;
+        return `<tr><td>${esc(e.name)}</td><td>${e.start === '0' ? '—' : e.start + '月到職'}${e.end === 'on' ? '' : '／' + e.end + '月離職'}</td><td class="n">${fmt(t)}</td></tr>`;
+      }).join('') + `<tr><th>合計</th><td></td><td class="n"><b>${fmt(all)}</b></td></tr></table>
+      <p class="sub" style="margin-top:8px">試算金額僅供核對，實際申報金額以事務所確認為準。</p>`;
+  }
+  h += `<table class="sum">` + OTHER_ITEMS.map(o => {
+    const v = S.others[o.key];
+    const n = S.files.filter(f => f.cat === 'other:' + o.key).length;
+    return `<tr><td>${o.title.replace(/^有/, '')}</td><td class="n">${v === 'yes' ? '有' + (n ? `（附件 ${n}）` : '') : v === 'given' ? '有，已提供' : '沒有'}</td></tr>`;
+  }).join('') + `</table>`;
+  if (S.note) h += `<div class="tip">備註：${esc(S.note)}</div>`;
+  h += `<label class="check"><input type="checkbox" data-k="confirm" ${S.confirm ? 'checked' : ''}>
+      <span>以上資料正確。如果之後要補充或修改，會在 ${esc(B.revise || '')} 前重新送出。</span></label>
+    ${errors.confirm ? `<div class="err">${errors.confirm}</div>` : ''}
+  </div>`;
+  return h;
+}
+
+function step4() {
+  return `<div class="card center"><div class="done-ico">✓</div>
+    <h2>已收到，謝謝您！</h2>
+    <p>送出時間：${esc(submittedAt)}</p>
+    <p class="sub">我們會確認各項金額是否需要扣繳或補繳二代健保，有需要會再跟您聯絡。<br>
+      扣繳憑單預計 ${YEAR + 1} 年 1 月底或 2 月初以 email 提供。</p>
+    <button class="btn ghost small" data-act="edit">需要修改，回去編輯</button>
+    <p class="sub" style="margin-top:18px">有問題歡迎來電 ${esc(B.tel || '')} 或直接回覆 LINE。</p></div>`;
+}
+
+function render() {
+  if (!B.ok) {
+    app.innerHTML = `<div class="card center" style="margin-top:40px"><h2>這個連結無法使用</h2>
+      <p class="sub">連結可能不完整或已過期，請直接回覆 LINE 或來電 ${esc(B.tel || '')}，我們會重新提供給您。</p></div>`;
+    return;
+  }
+  const body = S.step === 1 ? step1() : S.step === 2 ? step2() : S.step === 3 ? step3() : step4();
+  app.innerHTML = headerHtml() + (S.step < 4 ? stepsHtml() : '') + body;
+  const bar = $('#bar');
+  bar.classList.toggle('hide', S.step === 4);
+  $('#backBtn').style.visibility = S.step > 1 ? 'visible' : 'hidden';
+  const nb = $('#nextBtn');
+  nb.textContent = S.step === 3 ? '送出' : '下一步';
+  nb.disabled = (S.step === 1 && !S.salaryMode) || busy;
+}
+
+/* ---------- 互動 ---------- */
+function empById(id) { return S.employees.find(e => e.id === id); }
+
+app.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-set],[data-act],[data-rmfile]');
+  if (!t) return;
+  ev.preventDefault();
+  if (t.dataset.set) {
+    const k = t.dataset.set, v = t.dataset.val;
+    if (k.indexOf('other:') === 0) S.others[k.slice(6)] = v;
+    else if (t.dataset.e) empById(t.dataset.e)[k] = v;
+    else {
+      S[k] = v;
+      if (fillsSalary() && !S.employees.length) S.employees.push(newEmp());
+    }
+    errors = {}; changed(true); return;
+  }
+  if (t.dataset.rmfile) {
+    const id = t.dataset.rmfile;
+    S.files = S.files.filter(f => f.id !== id);
+    api('apiRemoveFile', B.token, id).catch(() => {});
+    changed(true); return;
+  }
+  const a = t.dataset.act, e = t.dataset.e ? empById(t.dataset.e) : null;
+  if (a === 'addEmp') { S.employees.forEach(x => x.open = false); S.employees.push(newEmp()); }
+  if (a === 'toggle') e.open = !e.open;
+  if (a === 'rmEmp' && confirm(`確定刪除 ${e.name || '這位員工'}？`)) S.employees = S.employees.filter(x => x !== e);
+  if (a === 'addEx') e.extras.push({ m: '12', t: 'yearEnd', amt: '', over: false });
+  if (a === 'rmEx') e.extras.splice(num(t.dataset.x), 1);
+  if (a === 'edit') { S.step = 1; S.confirm = false; }
+  changed(true);
+});
+
+const STRUCT = { t: 1, start: 1, end: 1, payDay: 1, m: 1 };
+function onField(ev) {
+  const t = ev.target;
+  if (!t.dataset || !t.dataset.k) return;
+  const k = t.dataset.k;
+  const val = t.type === 'checkbox' ? t.checked : t.value;
+  let obj = S;
+  if (t.dataset.e) { obj = empById(t.dataset.e); if (t.dataset.x != null) obj = obj.extras[num(t.dataset.x)]; }
+  obj[k] = val;
+  if (ev.type === 'change' && (STRUCT[k] || t.type === 'checkbox')) { changed(true); return; }
+  // 打字中：只更新試算金額，不重畫（保持游標）
+  if (t.dataset.e) {
+    const e = empById(t.dataset.e), el = document.querySelector(`[data-total="${e.id}"]`);
+    if (el) el.textContent = fmt(expandEmp(e).total);
+  }
+  changed(false);
+}
+app.addEventListener('input', onField);
+app.addEventListener('change', ev => {
+  if (ev.target.type === 'file') return upload(ev.target);
+  onField(ev);
+});
+
+function upload(input) {
+  const cat = input.dataset.cat, label = input.dataset.label;
+  const max = (B.maxMb || 10) * 1024 * 1024;
+  Array.prototype.forEach.call(input.files, file => {
+    if (file.size > max) { toast(`${file.name} 超過 ${B.maxMb || 10}MB，請壓縮後再上傳`); return; }
+    const tmp = { id: 'tmp' + uid(), cat, label, name: file.name, uploading: true };
+    S.files.push(tmp); render();
+    const rd = new FileReader();
+    rd.onload = () => {
+      const b64 = String(rd.result).split(',')[1];
+      api('apiUpload', B.token, cat, label, file.name, file.type, b64).then(r => {
+        tmp.id = r.id; delete tmp.uploading; changed(true);
+      }).catch(err => {
+        S.files = S.files.filter(f => f !== tmp); render(); toast('上傳失敗：' + (err.message || err));
+      });
+    };
+    rd.readAsDataURL(file);
+  });
+  input.value = '';
+}
+
+/* ---------- 自動儲存 ---------- */
+let saveTimer = null, busy = false;
+function snapshot() { return JSON.stringify(Object.assign({}, S, { files: S.files.filter(f => !f.uploading) })); }
+function changed(rerender) {
+  if (rerender) render();
+  if (!B.ok) return;
+  $('#saved').textContent = '儲存中…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    api('apiSaveDraft', B.token, snapshot())
+      .then(() => { $('#saved').textContent = '✓ 已自動儲存，可以隨時離開再回來'; })
+      .catch(() => { $('#saved').textContent = '暫存失敗，請檢查網路'; });
+  }, 1200);
+}
+
+/* ---------- 驗證與換頁 ---------- */
+function validate() {
+  errors = {};
+  if (S.step === 1) {
+    if (S.salaryMode === 'upload' && !S.files.some(f => f.cat === 'salary' && !f.uploading)) errors.salaryFiles = '請上傳至少一個薪資檔案。';
+    if (fillsSalary()) {
+      if (!S.employees.length) errors.noEmp = '請至少新增一位員工。';
+      S.employees.forEach(e => {
+        const er = {};
+        if (!e.name.trim()) er.name = '請填姓名';
+        if (!e.idno.trim()) er.idno = '請填' + (e.nat === '本國' ? '身分證字號' : '居留證號');
+        if (!num(e.base) && !e.extras.some(x => x.t === 'partial' || x.t === 'raise')) er.base = '請填每月本薪';
+        if (num(e.end) && e.end !== 'on' && num(e.end) < num(e.start)) er.base = '離職月份早於到職月份';
+        if (Object.keys(er).length) { errors[e.id] = er; e.open = true; }
+      });
+    }
+  }
+  if (S.step === 2) OTHER_ITEMS.forEach(o => { if (!S.others[o.key]) errors['o_' + o.key] = '請選一個'; });
+  if (S.step === 3 && !S.confirm) errors.confirm = '請勾選確認。';
+  return !Object.keys(errors).length;
+}
+
+$('#nextBtn').addEventListener('click', () => {
+  if (busy) return;
+  if (S.files.some(f => f.uploading)) { toast('檔案還在上傳，請稍等一下'); return; }
+  if (!validate()) {
+    render(); toast('還有欄位沒填好，請看紅字');
+    const el = document.querySelector('.err'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (S.step < 3) { S.step++; changed(true); window.scrollTo(0, 0); return; }
+  submit();
+});
+$('#backBtn').addEventListener('click', () => { if (S.step > 1) { S.step--; errors = {}; changed(true); window.scrollTo(0, 0); } });
+
+function submit() {
+  busy = true; render(); $('#nextBtn').textContent = '送出中…';
+  const rows = [], employees = [];
+  if (fillsSalary()) S.employees.forEach(e => {
+    const x = expandEmp(e);
+    rows.push.apply(rows, x.rows);
+    employees.push({
+      name: e.name, idno: e.idno.toUpperCase(), nat: e.nat, nhi: e.nhi, dep: num(e.dep),
+      startLabel: e.start === '0' ? YEAR + '年以前' : YEAR + '/' + pad(e.start), endLabel: e.end === 'on' ? '在職' : YEAR + '/' + pad(e.end),
+      base: num(e.base), meal: num(e.meal), pension: num(e.pension),
+      extrasText: e.extras.filter(x => x.amt !== '').map(x => `${x.m}月 ${EX_LABEL[x.t]} ${fmt(num(x.amt))}${x.over ? '(超過46小時)' : ''}`).join('；'),
+      total: x.total,
+    });
+  });
+  const others = OTHER_ITEMS.map(o => ({
+    title: o.title, answer: { no: '沒有', yes: '有', given: '有，之前已提供' }[S.others[o.key]] || '',
+    files: S.files.filter(f => f.cat === 'other:' + o.key).length,
+  }));
+  if (S.note) others.push({ title: '客戶備註', answer: S.note, files: S.files.filter(f => f.cat === 'misc').length });
+  const done = Object.assign({}, S, { step: 4 });
+  const payload = { salaryMode: isOwnerOnly() ? 'owner' : S.salaryMode, rows, employees, others, note: S.note, fileCount: S.files.length, stateJson: JSON.stringify(done) };
+  api('apiSubmit', B.token, payload).then(r => {
+    busy = false; submittedAt = r.at; S = done; clearTimeout(saveTimer); render(); window.scrollTo(0, 0);
+  }).catch(err => { busy = false; render(); toast('送出失敗：' + (err.message || err) + '，請再試一次'); });
+}
+
+/* ---------- 啟動 ---------- */
+function start() {
+  if (!B.ok) { render(); return; }
+  app.innerHTML = headerHtml() + '<div class="card center sub">讀取中…</div>';
+  api('apiLoad', B.token).then(r => {
+    submittedAt = r.submittedAt || '';
+    if (r.state) { try { S = Object.assign(S, JSON.parse(r.state)); } catch (e) {} }
+    S.files = (S.files || []).filter(f => !f.uploading);
+    render();
+  }).catch(() => render());
+}
+const FALLBACK = { ok: false, firm: '廣澤會計師事務所', tel: '02-6627-3579' };
+if (B) start();
+else if (REMOTE) {
+  app.innerHTML = '<div class="card center sub" style="margin-top:40px">讀取中…</div>';
+  const t = new URLSearchParams(location.search).get('t') || '';
+  (t ? api('apiBoot', t) : Promise.resolve(FALLBACK))
+    .then(b => { B = b || FALLBACK; start(); })
+    .catch(() => { B = FALLBACK; render(); });
+} else {
+  B = { ok: true, token: 'demo', name: '示範公司', year: YEAR, deadline: '116年1月9日', revise: '116年1月15日', firm: FALLBACK.firm, tel: FALLBACK.tel, maxMb: 10 };
+  start();
+}
+})();
+</script>
+</body>
+</html>
